@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxe Haven | Your Sanctuary of Quiet Luxury</title>
+  <meta name="description" content="Experience refined luxury in our boutique rooms. Luxe Haven offers unmatched comfort, premium suites, and tranquil surroundings.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Hero Section specific styles */
+    .hero {
+      position: relative;
+      background-image: linear-gradient(rgba(10, 34, 64, 0.4), rgba(10, 34, 64, 0.65)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      height: 80vh;
+      min-height: 550px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-bg-white);
+      text-align: center;
+      padding-bottom: 80px; /* Leave space for overlay form */
+    }
+
+    .hero-content {
+      max-width: 800px;
+      padding: var(--spacing-lg);
+    }
+
+    .hero-tagline {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      margin-bottom: var(--spacing-sm);
+      color: var(--color-gold);
+    }
+
+    .hero-title {
+      font-size: 4rem;
+      font-family: var(--font-serif);
+      margin-bottom: var(--spacing-md);
+      color: var(--color-bg-white);
+      line-height: 1.1;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    /* Booking Bar Overlay */
+    .booking-bar-wrapper {
+      position: relative;
+      margin-top: -60px;
+      z-index: 10;
+      padding: 0 var(--spacing-lg);
+    }
+
+    .booking-bar {
+      background-color: var(--color-bg-white);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      padding: var(--spacing-md) var(--spacing-lg);
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: var(--spacing-md);
+      align-items: end;
+      border: 1px solid var(--color-border);
+    }
+
+    @media (max-width: 768px) {
+      .booking-bar-wrapper {
+        margin-top: var(--spacing-md);
+        padding: 0 var(--spacing-md);
+      }
+      .booking-bar {
+        grid-template-columns: 1fr;
+        padding: var(--spacing-lg);
+      }
+      .hero {
+        height: auto;
+        padding: var(--spacing-xl) 0;
+      }
+      .hero-title {
+        font-size: 2.8rem;
+      }
+    }
+
+    /* About Luxe Haven Grid */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: var(--spacing-xl);
+      align-items: center;
+    }
+
+    .about-images {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      height: 480px;
+    }
+
+    .about-img-main {
+      width: 80%;
+      height: 420px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-md);
+    }
+
+    .about-img-sub {
+      position: absolute;
+      bottom: 0;
+      left: 10%;
+      width: 45%;
+      height: 200px;
+      object-fit: cover;
+      border: 6px solid var(--color-bg-white);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .about-stats {
+      display: flex;
+      gap: var(--spacing-xl);
+      margin-top: var(--spacing-lg);
+      border-top: 1px solid var(--color-border);
+      padding-top: var(--spacing-md);
+    }
+
+    .stat-number {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      color: var(--color-navy);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--color-text-muted);
+    }
+
+    @media (max-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .about-images {
+        height: 380px;
+      }
+      .about-img-main {
+        width: 100%;
+        height: 320px;
+      }
+      .about-img-sub {
+        left: 5%;
+        height: 160px;
+      }
+    }
+
+    /* Amenities Custom Layout */
+    .amenities-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: var(--spacing-lg);
+    }
+
+    .amenities-sub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-lg);
+    }
+
+    @media (max-width: 992px) {
+      .amenities-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .amenities-sub-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .amenity-card {
+      position: relative;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      min-height: 280px;
+      color: var(--color-bg-white);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: var(--spacing-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .amenity-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 34, 64, 0.85) 0%, rgba(10, 34, 64, 0.2) 60%, transparent 100%);
+      z-index: 1;
+    }
+
+    .amenity-card-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-normal);
+    }
+
+    .amenity-card:hover .amenity-card-bg {
+      transform: scale(1.05);
+    }
+
+    .amenity-card-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .amenity-icon {
+      color: var(--color-gold);
+      margin-bottom: var(--spacing-xs);
+      font-size: 1.5rem;
+    }
+
+    .amenity-title {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      color: var(--color-bg-white);
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .amenity-desc {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 300;
+    }
+
+    .amenity-card.tall {
+      min-height: 580px;
+    }
+
+    @media (max-width: 992px) {
+      .amenity-card.tall {
+        min-height: 380px;
+      }
+    }
+
+    .amenity-view-more {
+      background-color: var(--color-blue-light);
+      border-radius: var(--radius-sm);
+      padding: var(--spacing-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--color-border);
+      min-height: 280px;
+    }
+
+    .view-more-icon-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: var(--color-bg-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-navy);
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition-fast);
+      align-self: flex-end;
+    }
+
+    .amenity-view-more:hover .view-more-icon-btn {
+      background-color: var(--color-navy);
+      color: var(--color-bg-white);
+      transform: translateX(5px);
+    }
+
+    .view-more-title {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      color: var(--color-navy);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .view-more-desc {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+    }
+
+    /* Testimonials styles */
+    .testimonial-card {
+      padding: var(--spacing-lg);
+      text-align: center;
+    }
+    .testimonial-text {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-style: italic;
+      color: var(--color-navy);
+      margin-bottom: var(--spacing-md);
+      line-height: 1.4;
+    }
+    .testimonial-author {
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo">LUXE HAVEN</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="rooms.html">Rooms</a></li>
+        <li><a href="booking.html">Booking</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <!-- Dynamically managed in js/main.js -->
+      </div>
+      <button class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-tagline">Experience The Extraordinary</span>
+      <h1 class="hero-title">Your Sanctuary of Quiet Luxury</h1>
+      <p class="hero-subtitle">A curated escape where architectural precision meets soulful hospitality. Discover the refined elegance of Luxe Haven.</p>
+    </div>
+  </section>
+
+  <!-- Booking Bar Overlay Section -->
+  <div class="booking-bar-wrapper">
+    <div class="container">
+      <form class="booking-bar" id="heroSearchForm">
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label" for="checkIn">Check-In</label>
+          <input type="date" id="checkIn" class="form-input" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label" for="checkOut">Check-Out</label>
+          <input type="date" id="checkOut" class="form-input" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label" for="guests">Guests</label>
+          <select id="guests" class="form-input">
+            <option value="1">1 Guest</option>
+            <option value="2" selected>2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="height: 48px;">Check Availability</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- About Section -->
+  <section class="section section-bg-white">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-images">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Luxe Haven suite" class="about-img-main">
+          <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=600&q=80" alt="Luxe Haven exterior" class="about-img-sub">
+        </div>
+        <div class="about-content">
+          <span class="section-subtitle">About Luxe Haven</span>
+          <h2 class="section-title">Refined Living for the Discerning Traveler</h2>
+          <p class="section-desc" style="margin-left: 0; text-align: left;">
+            Established with a vision to redefine the boutique experience, Luxe Haven offers more than just a stay—it provides a sanctuary where time slows down and every detail is curated for your comfort.
+          </p>
+          <p class="section-desc" style="margin-left: 0; text-align: left; margin-top: var(--spacing-sm);">
+            Our philosophy of "Quiet Luxury" ensures that excellence is felt rather than shouted. From our hand-picked textiles to our signature scents, we prioritize sensory harmony and professional discretion.
+          </p>
+          <div class="about-stats">
+            <div>
+              <div class="stat-number">120+</div>
+              <div class="stat-label">Premium Suites</div>
+            </div>
+            <div>
+              <div class="stat-number">15</div>
+              <div class="stat-label">Design Awards</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Amenities Section -->
+  <section class="section section-bg-light">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-subtitle">Our Amenities</span>
+        <h2 class="section-title">Unrivaled Excellence</h2>
+      </div>
+      
+      <div class="amenities-layout">
+        <!-- Swimming Pool Card (Tall) -->
+        <div class="amenity-card tall">
+          <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=800&q=80" alt="Swimming Pool" class="amenity-card-bg">
+          <div class="amenity-card-content">
+            <div class="amenity-icon">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 12h20M2 16h20M2 20h20M12 4a4 4 0 0 1 4 4v4H8V8a4 4 0 0 1 4-4z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3 class="amenity-title">Swimming Pool</h3>
+            <p class="amenity-desc">An infinity-edge oasis overlooking the horizon, designed for complete immersion in tranquility.</p>
+          </div>
+        </div>
+
+        <!-- Right Side Grid -->
+        <div class="amenities-sub-grid">
+          <!-- Dining Card (Wide/Medium) -->
+          <div class="amenity-card" style="grid-column: span 2;">
+            <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=800&q=80" alt="Dining Zone" class="amenity-card-bg">
+            <div class="amenity-card-content">
+              <h3 class="amenity-title">Global Dining Zone</h3>
+              <p class="amenity-desc">A culinary journey featuring Michelin-starred chefs and seasonal menus crafted from the finest local ingredients.</p>
+            </div>
+          </div>
+
+          <!-- Lush Garden Card -->
+          <div class="amenity-card">
+            <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=800&q=80" alt="Lush Garden" class="amenity-card-bg">
+            <div class="amenity-card-content">
+              <div class="amenity-icon">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2zM12 9v4M12 17h.01" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h3 class="amenity-title">Lush Garden</h3>
+              <p class="amenity-desc">Our private botanical sanctuary, offering a breath of freshness amidst urban sophistication.</p>
+            </div>
+          </div>
+
+          <!-- View More Card -->
+          <a href="rooms.html" class="amenity-view-more">
+            <div class="view-more-icon-btn">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <h3 class="view-more-title">View More</h3>
+              <p class="view-more-desc">Discover our full suite of premium services and hidden gems.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="section section-bg-white">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-subtitle">Testimonials</span>
+        <h2 class="section-title">What Our Guests Say</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card testimonial-card">
+          <p class="testimonial-text">"An absolute sanctuary in the middle of the busy city. The attention to detail is second to none, and the staff are incredibly professional yet warm."</p>
+          <div class="testimonial-author">Sarah Jenkins</div>
+          <div class="stars" style="justify-content: center; margin-top: 5px;">★★★★★</div>
+        </div>
+        <div class="card testimonial-card">
+          <p class="testimonial-text">"The Royal Suite was breathtaking. Watching the sunrise from the infinity-edge pool was a memory that will stay with me forever. Highly recommended!"</p>
+          <div class="testimonial-author">David Thornton</div>
+          <div class="stars" style="justify-content: center; margin-top: 5px;">★★★★★</div>
+        </div>
+        <div class="card testimonial-card">
+          <p class="testimonial-text">"Quiet luxury defined. No noise, no unnecessary flashiness. Just pure elegance, incredible food, and outstanding sleep quality. We will be back."</p>
+          <div class="testimonial-author">Elena Rostova</div>
+          <div class="stars" style="justify-content: center; margin-top: 5px;">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">LUXE HAVEN</div>
+        <p>Redefining luxury with a touch of quiet elegance and modern precision. Discover refined suites and elite hospitality.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="rooms.html">Our Rooms</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="policy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="blog.html">Blog & News</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p>Join our exclusive circle for seasonal offers and luxury travel insights.</p>
+        <form class="newsletter-form">
+          <input type="email" class="newsletter-input" placeholder="Email Address" required>
+          <button type="submit" class="newsletter-btn">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Luxe Haven Boutique Hotel. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Search Form Handler
+    document.getElementById('heroSearchForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const checkIn = document.getElementById('checkIn').value;
+      const checkOut = document.getElementById('checkOut').value;
+      const guests = document.getElementById('guests').value;
+      
+      // Save search parameters to LocalStorage
+      const searchParams = { checkIn, checkOut, guests };
+      localStorage.setItem('luxeSearch', JSON.stringify(searchParams));
+      
+      // Direct to Rooms Page
+      window.location.href = 'rooms.html';
+    });
+
+    // Pre-populate date fields with tomorrow and day-after-tomorrow
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const dayAfter = new Date();
+    dayAfter.setDate(dayAfter.getDate() + 3);
+    
+    document.getElementById('checkIn').value = tomorrow.toISOString().substring(0, 10);
+    document.getElementById('checkOut').value = dayAfter.toISOString().substring(0, 10);
+  </script>
+</body>
+</html>
